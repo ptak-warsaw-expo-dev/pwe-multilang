@@ -429,26 +429,37 @@ final class PWE_Multilang_Page_Creator
     }
 
     /**
-     * WPBakery strips [vc_raw_js], [vc_raw_html], [vc_gmaps] and vc_btn custom_onclick
-     * on save (content_save_pre -> wpb_remove_custom_html) when the current user lacks
-     * unfiltered_html. Sync runs in anonymous front-end requests, so the copied EN content
-     * would always be cut and verify_created_page() would fail forever. The content is an
-     * exact copy of the admin-authored EN page, so the filter is lifted for this save only.
+     * Sync often runs in anonymous front-end requests (user without unfiltered_html).
+     * On save WordPress kses then strips <style>, <iframe>, on* attributes etc., and
+     * WPBakery (wpb_remove_custom_html) strips [vc_raw_js], [vc_raw_html], [vc_gmaps]
+     * and vc_btn custom_onclick. The copied EN content would always be cut and
+     * verify_created_page() would fail forever. The content is an exact copy of the
+     * admin-authored EN page, so it is saved as an admin would save it: both filters
+     * are lifted for this save only and restored afterwards.
      */
     private static function without_wpbakery_content_filter(callable $save)
     {
-        $priority = has_filter('content_save_pre', 'wpb_remove_custom_html');
+        $wpbPriority = has_filter('content_save_pre', 'wpb_remove_custom_html');
+        $ksesActive = has_filter('content_save_pre', 'wp_filter_post_kses') !== false;
 
-        if ($priority === false) {
-            return $save();
+        if ($wpbPriority !== false) {
+            remove_filter('content_save_pre', 'wpb_remove_custom_html', $wpbPriority);
         }
 
-        remove_filter('content_save_pre', 'wpb_remove_custom_html', $priority);
+        if ($ksesActive) {
+            kses_remove_filters();
+        }
 
         try {
             return $save();
         } finally {
-            add_filter('content_save_pre', 'wpb_remove_custom_html', $priority);
+            if ($ksesActive) {
+                kses_init_filters();
+            }
+
+            if ($wpbPriority !== false) {
+                add_filter('content_save_pre', 'wpb_remove_custom_html', $wpbPriority);
+            }
         }
     }
 
