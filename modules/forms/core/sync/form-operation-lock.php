@@ -32,7 +32,7 @@ final class PWE_Multilang_Form_Operation_Lock
             $token = self::makeToken();
             $lock = self::value($token, $context);
 
-            if (add_option(self::OPTION_KEY, $lock, '', false)) {
+            if (self::insertIfAbsent(maybe_serialize($lock))) {
                 self::$ownedToken = $token;
                 self::$depth = 1;
                 return $token;
@@ -197,6 +197,30 @@ final class PWE_Multilang_Form_Operation_Lock
         );
 
         return is_string($raw) ? $raw : null;
+    }
+
+    /**
+     * Atomic create: unlike add_option() (INSERT ... ON DUPLICATE KEY UPDATE),
+     * this never overwrites a lock inserted concurrently by another request.
+     */
+    private static function insertIfAbsent(string $raw): bool
+    {
+        global $wpdb;
+
+        $inserted = $wpdb->query(
+            $wpdb->prepare(
+                "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')",
+                self::OPTION_KEY,
+                $raw
+            )
+        );
+
+        if ($inserted !== 1) {
+            return false;
+        }
+
+        self::clearOptionCache();
+        return true;
     }
 
     private static function compareAndDelete(string $expectedRaw): bool
