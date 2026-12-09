@@ -396,7 +396,7 @@ final class PWE_Multilang_Page_Creator
 
         return PWE_Multilang_Wpml_Gateway::with_language(
             $lang_code,
-            static function () use ($post_data, $page_key, $lang_code, $url) {
+            static fn () => self::without_wpbakery_content_filter(static function () use ($post_data, $page_key, $lang_code, $url) {
                 return wp_insert_post(array_merge($post_data, [
                     'post_type' => 'page',
                     'meta_input' => [
@@ -407,7 +407,7 @@ final class PWE_Multilang_Page_Creator
                         self::CREATION_STATE_META => self::CREATION_STATE_INSERTED,
                     ],
                 ]), true);
-            }
+            })
         );
     }
 
@@ -422,10 +422,34 @@ final class PWE_Multilang_Page_Creator
 
         return PWE_Multilang_Wpml_Gateway::with_language(
             $lang_code,
-            static function () use ($post_data) {
+            static fn () => self::without_wpbakery_content_filter(static function () use ($post_data) {
                 return wp_update_post($post_data, true);
-            }
+            })
         );
+    }
+
+    /**
+     * WPBakery strips [vc_raw_js], [vc_raw_html], [vc_gmaps] and vc_btn custom_onclick
+     * on save (content_save_pre -> wpb_remove_custom_html) when the current user lacks
+     * unfiltered_html. Sync runs in anonymous front-end requests, so the copied EN content
+     * would always be cut and verify_created_page() would fail forever. The content is an
+     * exact copy of the admin-authored EN page, so the filter is lifted for this save only.
+     */
+    private static function without_wpbakery_content_filter(callable $save)
+    {
+        $priority = has_filter('content_save_pre', 'wpb_remove_custom_html');
+
+        if ($priority === false) {
+            return $save();
+        }
+
+        remove_filter('content_save_pre', 'wpb_remove_custom_html', $priority);
+
+        try {
+            return $save();
+        } finally {
+            add_filter('content_save_pre', 'wpb_remove_custom_html', $priority);
+        }
     }
 
     private static function connect_wpml_translation(
