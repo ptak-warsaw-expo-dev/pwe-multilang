@@ -22,7 +22,7 @@ return [
             "label" => "Numer telefonu",
             "placeholder" => "Numer telefonu",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Dodatkowe informacje o firmie",
             "placeholder" => "Dodatkowe informacje o firmie",
         ],
@@ -63,7 +63,7 @@ return [
             "label" => "Phone number",
             "placeholder" => "Phone number",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Additional company information",
             "placeholder" => "Additional company information",
         ],
@@ -104,7 +104,7 @@ return [
             "label" => "Telefonní číslo",
             "placeholder" => "Telefonní číslo",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Další informace o firmě",
             "placeholder" => "Další informace o firmě",
         ],
@@ -145,7 +145,7 @@ return [
             "label" => "Telefonnummer",
             "placeholder" => "Telefonnummer",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Zusätzliche Unternehmensinformationen",
             "placeholder" => "Zusätzliche Unternehmensinformationen",
         ],
@@ -186,7 +186,7 @@ return [
             "label" => "Telefoninumber",
             "placeholder" => "Telefoninumber",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Täiendav ettevõtte teave",
             "placeholder" => "Täiendav ettevõtte teave",
         ],
@@ -227,7 +227,7 @@ return [
             "label" => "Numero di telefono",
             "placeholder" => "Numero di telefono",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Informazioni aggiuntive sull’azienda",
             "placeholder" => "Informazioni aggiuntive sull’azienda",
         ],
@@ -268,7 +268,7 @@ return [
             "label" => "Telefono numeris",
             "placeholder" => "Telefono numeris",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Papildoma informacija apie įmonę",
             "placeholder" => "Papildoma informacija apie įmonę",
         ],
@@ -309,7 +309,7 @@ return [
             "label" => "Tālruņa numurs",
             "placeholder" => "Tālruņa numurs",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Papildu informācija par uzņēmumu",
             "placeholder" => "Papildu informācija par uzņēmumu",
         ],
@@ -350,7 +350,7 @@ return [
             "label" => "Număr de telefon",
             "placeholder" => "Număr de telefon",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Informații suplimentare despre companie",
             "placeholder" => "Informații suplimentare despre companie",
         ],
@@ -391,7 +391,7 @@ return [
             "label" => "Telefónne číslo",
             "placeholder" => "Telefónne číslo",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Ďalšie informácie o firme",
             "placeholder" => "Ďalšie informácie o firme",
         ],
@@ -432,7 +432,7 @@ return [
             "label" => "Номер телефону",
             "placeholder" => "Номер телефону",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Додаткова інформація про компанію",
             "placeholder" => "Додаткова інформація про компанію",
         ],
@@ -473,7 +473,7 @@ return [
             "label" => "Numéro de téléphone",
             "placeholder" => "Numéro de téléphone",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Informations supplémentaires sur l'entreprise",
             "placeholder" => "Informations supplémentaires sur l'entreprise",
         ],
@@ -514,7 +514,7 @@ return [
             "label" => "Número de teléfono",
             "placeholder" => "Número de teléfono",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "Información adicional sobre la empresa",
             "placeholder" => "Información adicional sobre la empresa",
         ],
@@ -555,7 +555,7 @@ return [
             "label" => "Telefonszám",
             "placeholder" => "Telefonszám",
         ],
-        "company" => [
+        "company_information" => [
             "label" => "További információk a vállalatról",
             "placeholder" => "További információk a vállalatról",
         ],
@@ -579,4 +579,41 @@ return [
             "text" => "Küldés",
         ],
     ],
+    'nl' => [
+        "name" => [
+            "label" => "Naam",
+            "placeholder" => "Naam",
+        ],
+        "email" => [
+            "label" => "E-mail",
+            "placeholder" => "E-mail",
+        ],
+        "phone" => [
+            "label" => "Telefoonnummer",
+            "placeholder" => "Telefoonnummer",
+        ],
+        "company_information" => [
+            "label" => "Meer informatie over het bedrijf",
+            "placeholder" => "Meer informatie over het bedrijf",
+        ],
+        "area" => [
+            "label" => "Selecteer de grootte van het tentoonstellingsgebied",
+            "placeholder" => "Selecteer de grootte van het tentoonstellingsgebied",
+        ],
+        "consent_marketing" => [
+            "label" => "Toestemming voor verwerking van persoonlijke gegevens",
+            "checkboxLabel" => 'Ik ga ermee akkoord dat PTAK WARSAW EXPO sp. z o.o. mijn persoonlijke gegevens verwerkt voor het verzenden van berichten. <span class="show-consent">(Meer informatie)</span>',
+            "description" =>
+                "Ik ga ermee akkoord dat PTAK WARSAW EXPO sp. z o.o. mijn persoonlijke gegevens, namelijk 1) mijn volledige naam; 2) mijn e-mailadres; 3) mijn telefoonnummer verwerkt voor marketing- en commerciële berichten met betrekking tot de producten en diensten aangeboden door Ptak Warsaw Expo sp. z o.o., via elektronische communicatiemiddelen of directe telecommunicatie, inclusief het ontvangen van commerciële mededelingen, in overeenstemming met de bepalingen van de Poolse wet van 18 juli 2002 inzake elektronisch geleverde diensten. Ik erken dat het geven van toestemming vrijwillig is, maar noodzakelijk voor registratie. Ik kan mijn toestemming te allen tijde intrekken."
+        ],
+        "consent_marketing_phone" => [
+            "label" => "Toestemming voor verwerking van persoonlijke gegevens",
+            "checkboxLabel" => 'Ik ga ermee akkoord dat PTAK WARSAW EXPO sp. z o.o. mijn persoonlijke gegevens verwerkt voor marketingdoeleinden. <span class="show-consent">(Meer informatie)</span>',
+            "description" =>
+                "Ik ga ermee akkoord dat PTAK WARSAW EXPO sp. z o.o. mijn persoonlijke gegevens, namelijk 1) mijn volledige naam; 2) mijn telefoonnummer verwerkt voor marketingdoeleinden met betrekking tot de producten en diensten aangeboden door Ptak Warsaw Expo sp. z o.o., via telecommunicatieapparatuur, in overeenstemming met artikel 172 van de Poolse telecommunicatiewet van 16 juli 2014. Ik erken dat het geven van toestemming vrijwillig is, maar noodzakelijk voor registratie. Ik kan mijn toestemming te allen tijde intrekken."
+        ],
+        "_button" => [
+            "text" => "Verzenden",
+        ],
+    ]
 ];
